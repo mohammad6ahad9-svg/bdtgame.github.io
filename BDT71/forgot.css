@@ -1,0 +1,202 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(circle at top, #102447 0%, #071421 40%, #02050c 100%);
+    position: relative;
+}
+
+/* GLOW BG */
+body::before {
+    content: "";
+    position: absolute;
+    width: 700px;
+    height: 700px;
+    background: radial-gradient(circle, rgba(0, 255, 170, .15), transparent 70%);
+    top: -250px;
+    left: -200px;
+    animation: floatGlow 7s linear infinite;
+}
+
+body::after {
+    content: "";
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(0, 195, 255, .12), transparent 70%);
+    bottom: -250px;
+    right: -200px;
+    animation: floatGlow2 8s linear infinite;
+}
+
+@keyframes floatGlow {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(30px); }
+    100% { transform: translateY(0px); }
+}
+
+@keyframes floatGlow2 {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-30px); }
+    100% { transform: translateY(0px); }
+}
+
+/* BOX */
+.box {
+    width: 420px;
+    padding: 38px;
+    border-radius: 30px;
+    background: linear-gradient(180deg, rgba(18, 28, 48, .95), rgba(7, 12, 22, .98));
+    border: 1px solid rgba(255, 255, 255, .08);
+    backdrop-filter: blur(20px);
+    box-shadow: 0 0 60px rgba(0, 0, 0, .55), 0 0 30px rgba(0, 255, 170, .08);
+    position: relative;
+    z-index: 10;
+}
+
+/* 🎯 NEW BDT71 FIXED LOGO DESIGN (হুবহু ছবির মতো ১০০% ম্যাচিং) */
+.logo {
+    text-align: center;
+    font-size: 52px;          /* সাইজ ছবির মতো বোল্ড করার জন্য বাড়ানো হয়েছে */
+    font-weight: 900;          /* সর্বোচ্চ ভারী এবং মোটা লুক (Heavy Bold) */
+    font-family: 'Arial Black', 'Impact', sans-serif; /* ছবির চ্যাপ্টা ও স্ট্রং ফন্ট */
+    letter-spacing: -3px;      /* লেটারগুলোকে ছবির মতো একদম কাছাকাছি আনার জন্য */
+    margin-bottom: 12px;
+    color: #ffffff;            /* BDT অংশটি পিওর হোয়াইট */
+    text-transform: uppercase; /* সব বড় হাতের অক্ষর নিশ্চিত করার জন্য */
+    line-height: 1;
+}
+
+.logo span {
+    color: #fcc000;            /* 71 অংশটি আপনার ইমেজের পারফেক্ট গোল্ডেন ইয়োলো */
+}
+
+/* অতিরিক্ত অপ্রয়োজনীয় ক্লাসগুলো ক্লিনআপ করা হয়েছে */
+
+h1 {
+    text-align: center;
+    font-size: 30px;
+    font-weight: 800;
+    margin-bottom: 10px;
+    background: linear-gradient(90deg, #ffffff, #00ff99, #00c3ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.sub {
+    text-align: center;
+    color: #94a3b8;
+    font-size: 14px;
+    margin-bottom: 28px;
+}
+
+/* INPUT */
+.input-box {
+    position: relative;
+    margin-bottom: 18px;
+}
+
+.input-box input {
+    width: 100%;
+    height: 62px;
+    padding: 0 18px;
+    border: none;
+    outline: none;
+    border-radius: 18px;
+    background: linear-gradient(180deg, #111b2d, #0b1220);
+    border: 1px solid rgba(255, 255, 255, .05);
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    transition: .25s ease;
+}
+
+.input-box input:focus {
+    border: 1px solid rgba(0, 255, 170, .25);
+    box-shadow: 0 0 18px rgba(0, 255, 170, .08);
+}
+
+.input-box input::placeholder {
+    color: #64748b;
+}
+
+/* BUTTON */
+button {
+    width: 100%;
+    height: 58px;
+    border: none;
+    outline: none;
+    border-radius: 18px;
+    cursor: pointer;
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: #04151b;
+    background: linear-gradient(135deg, #00ff99, #00c3ff);
+    transition: .25s ease;
+    box-shadow: 0 0 28px rgba(0, 255, 170, .25);
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 40px rgba(0, 255, 170, .45);
+}
+
+/* SECTION */
+.section {
+    display: none;
+}
+
+.active {
+    display: block;
+    animation: fade .35s ease;
+}
+
+@keyframes fade {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* STATUS */
+.status {
+    margin-top: 16px;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 600;
+    color: #00ff99;
+}
+
+/* MOBILE RESPONSIVE */
+@media(max-width: 500px) {
+    .box {
+        width: 92%;
+        padding: 28px;
+        border-radius: 24px;
+    }
+    h1 {
+        font-size: 24px;
+    }
+    button {
+        height: 54px;
+        font-size: 16px;
+    }
+    .logo {
+        font-size: 40px;    /* মোবাইলেও যেন পারফেক্ট লাগে */
+        letter-spacing: -2px;
+    }
+}

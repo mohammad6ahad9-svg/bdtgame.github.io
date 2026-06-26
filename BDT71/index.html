@@ -1,0 +1,236 @@
+```html id="v7k3pn"
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Aviator Demo</title>
+
+<link rel="stylesheet"
+href="style.css">
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<div class="navbar">
+
+<div class="nav-left">
+
+<h2 class="logo">
+✈ AVIATOR
+</h2>
+
+</div>
+
+<div class="nav-right">
+
+<div
+class="nav-balance"
+id="balance">
+
+৳50
+
+</div>
+
+<button
+class="profile-btn"
+onclick="window.location.href='profile.html'">
+
+👤 Profile
+
+</button>
+
+</div>
+
+</div>
+
+<!-- TOP -->
+
+<div class="top-bar">
+
+<div
+id="history"
+class="history">
+
+1.32x 2.18x 4.13x
+
+</div>
+
+</div>
+
+<!-- GAME -->
+
+<div class="game-area">
+
+<canvas id="canvas"></canvas>
+
+<!-- MULTIPLIER -->
+
+<div
+class="multiplier"
+id="multiplier">
+
+1.00x
+
+</div>
+
+<!-- STATUS -->
+
+<div
+class="status"
+id="status">
+
+Waiting...
+
+</div>
+
+<!-- ROCKET -->
+
+<div
+class="plane"
+id="plane">
+
+<svg
+width="90"
+height="90"
+viewBox="0 0 512 512"
+xmlns="http://www.w3.org/2000/svg">
+
+<defs>
+
+<linearGradient
+id="rocketBody"
+x1="0%"
+y1="0%"
+x2="100%"
+y2="100%">
+
+<stop
+offset="0%"
+stop-color="#ff3b3b"/>
+
+<stop
+offset="100%"
+stop-color="#ff9900"/>
+
+</linearGradient>
+
+</defs>
+
+<!-- BODY -->
+
+<path
+fill="url(#rocketBody)"
+d="M256 20
+C340 90 390 210 390 320
+L320 270
+L260 350
+L190 270
+L120 320
+C120 210 170 90 256 20Z"/>
+
+<!-- WINDOW -->
+
+<circle
+cx="256"
+cy="170"
+r="35"
+fill="#dbeafe"/>
+
+<!-- LEFT WING -->
+
+<path
+fill="#dc2626"
+d="M170 270
+L90 360
+L190 310Z"/>
+
+<!-- RIGHT WING -->
+
+<path
+fill="#dc2626"
+d="M342 270
+L422 360
+L322 310Z"/>
+
+<!-- FIRE -->
+
+<path
+class="fire"
+fill="#ffcc00"
+d="M220 340
+L256 470
+L292 340Z"/>
+
+</svg>
+
+</div>
+
+</div>
+
+<!-- BOTTOM -->
+
+<div class="bottom-panel">
+
+<div class="bet-box">
+
+<!-- BET INPUT -->
+
+<input
+type="number"
+id="betInput"
+value="100"
+min="2"
+max="10000">
+
+<!-- QUICK BUTTONS -->
+
+<div class="quick-buttons">
+
+<button onclick="setBet(100)">
+100
+</button>
+
+<button onclick="setBet(200)">
+200
+</button>
+
+<button onclick="setBet(500)">
+500
+</button>
+
+<button onclick="setBet(1000)">
+1000
+</button>
+
+</div>
+
+<!-- SINGLE ACTION BUTTON -->
+
+<button
+id="actionBtn"
+class="bet-state"
+onclick="handleAction()">
+
+BET
+
+</button>
+
+</div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+
+</html>
+```

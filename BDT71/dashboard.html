@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>BDT71 Casino</title>
+
+<link rel="stylesheet"
+href="dashboard.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+
+<div class="sidebar">
+
+<div class="logo">
+BDT<span>71</span>
+</div>
+
+<div class="menu">
+
+<button class="active">
+Casino
+</button>
+
+<button onclick="window.location.href='deposit.html'">
+Deposit
+</button>
+
+<button onclick="window.location.href='withdraw.html'">
+Withdraw
+</button>
+
+<button onclick="window.location.href='profile.html'">
+Profile
+</button>
+
+<button onclick="alert('VIP System Coming Soon')">
+VIP
+</button>
+
+</div>
+
+</div>
+
+<!-- MAIN -->
+
+<div class="main">
+
+<!-- TOP BAR -->
+
+<div class="topbar">
+
+<div class="welcome">
+
+<h1>
+WELCOME TO BDT71
+</h1>
+
+<p>
+Premium casino experience with real excitement
+</p>
+
+</div>
+
+<div class="balance-box">
+
+<div class="balance-top">
+</div>
+
+<h1 id="balance">
+৳0
+</h1>
+
+</div>
+
+</div>
+
+<!-- BANNER -->
+
+<div class="banner">
+
+<div class="banner-content">
+
+<h2>
+BIG WIN BONUS
+</h2>
+
+<p>
+Play casino games and unlock massive multiplier rewards
+</p>
+
+<button onclick="window.location.href='slot.html'">
+PLAY NOW
+</button>
+
+</div>
+
+</div>
+
+<!-- SECTION -->
+
+<div class="section-header">
+
+<h1>
+Popular Games
+</h1>
+
+</div>
+
+<!-- GAMES -->
+
+<div class="game-grid">
+
+<!-- AVIATOR -->
+
+<div class="game-card red"
+onclick="window.location.href='index.html'">
+
+<img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?q=80&w=1200&auto=format&fit=crop">
+
+<div class="overlay">
+
+<div class="tag">
+HOT
+</div>
+
+<h2>
+Aviator
+</h2>
+
+<p>
+Fly high and cash out before crash
+</p>
+
+<button>
+PLAY GAME
+</button>
+
+</div>
+
+</div>
+
+<!-- SLOT -->
+
+<div class="game-card gold"
+onclick="window.location.href='slot.html'">
+
+<img src="https://images.unsplash.com/photo-1596838132731-3301c3fd4317?q=80&w=1200&auto=format&fit=crop">
+
+<div class="overlay">
+
+<div class="tag">
+1024X
+</div>
+
+<h2>
+Shadow Reels
+</h2>
+
+<p>
+Spin reels and unlock giant multipliers
+</p>
+
+<button>
+PLAY GAME
+</button>
+
+</div>
+
+</div>
+
+<!-- SHOWDOWN -->
+
+<div class="game-card blue"
+onclick="window.location.href='shadow-showdown.html'">
+
+<img src="https://images.unsplash.com/photo-1542751110-97427bbecf20?q=80&w=1200&auto=format&fit=crop">
+
+<div class="overlay">
+
+<div class="tag">
+NEW
+</div>
+
+<h2>
+Shadow Showdown
+</h2>
+
+<p>
+Battle enemies and win casino rewards
+</p>
+
+<button>
+PLAY GAME
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- FOOTER -->
+
+<div class="footer">
+© 2026 BDT71 Casino • Premium Gaming Experience
+</div>
+
+</div>
+
+<script>
+
+function loadBalance(){
+
+const currentUser =
+localStorage.getItem("currentUser");
+
+let users =
+JSON.parse(
+localStorage.getItem("users")
+) || [];
+
+let user =
+users.find(
+u => u.username === currentUser
+);
+
+if(user){
+
+document.getElementById(
+"balance"
+).innerHTML =
+`৳${parseFloat(user.balance || 0).toFixed(0)}`;
+
+}
+
+}
+
+loadBalance();
+
+setInterval(()=>{
+
+loadBalance();
+
+},1000);
+
+</script>
+
+</body>
+</html>

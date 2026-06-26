@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <link rel="stylesheet" href="admin.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Pure Secure Fix</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<!-- SECURITY LOGIN OVERLAY -->
+<div id="loginOverlay" class="login-overlay">
+    <div class="login-box">
+        <h2>Admin Gateway</h2>
+        <p>Authorized personnel only. Sessions are monitored.</p>
+        
+        <input type="text" id="adminUser" placeholder="Username" autocomplete="off">
+        <input type="password" id="adminPass" placeholder="Password">
+        
+        <button id="loginBtn" class="login-btn" onclick="attemptLogin()">SECURE LOGIN</button>
+        <div id="errorMsg" class="error-msg">Access Denied!</div>
+    </div>
+</div>
+
+<!-- SECURE ADMIN CONTAINER -->
+<div id="adminContainer" class="admin-container">
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <h2>⚡ ADMIN</h2>
+        <button onclick="showTab('control')">🎮 Crash Control</button>
+        <button onclick="showTab('slotControl')">🎰 Slot Control</button>
+        <button onclick="showTab('stats')">📊 Stats</button>
+        <button onclick="showTab('users')">👥 Users</button>
+        <button onclick="showTab('deposits')">💳 Deposits</button>
+        <button onclick="showTab('withdraws')">💸 Withdraws</button>
+        <button onclick="showTab('logs')">📜 Logs</button>
+        <button onclick="logoutAdmin()" style="background:#b71c1c; margin-top: auto;">🚪 Logout</button>
+    </div>
+
+    <!-- MAIN PANEL -->
+    <div class="main-panel">
+        <!-- CRASH CONTROL -->
+        <div id="control" class="tab active">
+            <div class="card">
+                <h1>Crash Game Control</h1>
+                <input type="number" step="0.01" id="minCrash" placeholder="Minimum Crash">
+                <input type="number" step="0.01" id="maxCrash" placeholder="Maximum Crash">
+                <button class="action-btn green" onclick="setCrashRange()">SET RANGE</button>
+                <button class="action-btn orange" onclick="randomMode()">FULL RANDOM</button>
+                <p id="crashStatus" style="margin-top:20px;">Full Random Enabled</p>
+            </div>
+        </div>
+
+        <!-- SLOT CONTROL -->
+        <div id="slotControl" class="tab">
+            <div class="card">
+                <h1>Slot Game Control</h1>
+                <input type="number" id="winChance" placeholder="Win Chance %">
+                <button class="action-btn green" onclick="setSlotControl()">SET WIN CHANCE</button>
+                <button class="action-btn orange" onclick="resetSlotControl()">DEFAULT 30%</button>
+                <p id="slotStatus" style="margin-top:20px;">Current Win Chance: 30%</p>
+            </div>
+        </div>
+
+        <!-- LIVE STATS -->
+        <div id="stats" class="tab">
+            <div class="card">
+                <h1>Live Stats</h1>
+                <div class="stat-grid">
+                    <div class="stat-box"><h2 id="totalUsers">0</h2><p>Users</p></div>
+                    <div class="stat-box"><h2 id="totalBalance">৳0</h2><p>Total Balance</p></div>
+                    <div class="stat-box"><h2 id="totalBet">৳0</h2><p>Total Bet</p></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- USERS MANAGEMENT -->
+        <div id="users" class="tab">
+            <div class="card">
+                <h1>User Management</h1>
+                <div id="userList"></div>
+            </div>
+        </div>
+
+        <!-- DEPOSIT REQUESTS -->
+        <div id="deposits" class="tab">
+            <div class="card">
+                <h1>Deposit Requests</h1>
+                <div id="depositRequests"></div>
+            </div>
+        </div>
+
+        <!-- WITHDRAW REQUESTS -->
+        <div id="withdraws" class="tab">
+            <div class="card">
+                <h1>Withdraw Requests</h1>
+                <div id="withdrawRequests"></div>
+            </div>
+        </div>
+
+        <!-- SYSTEM LOGS -->
+        <div id="logs" class="tab">
+            <div class="card">
+                <h1>System Logs</h1>
+                <div class="log-box" id="logBox">
+                    <div>✔ Admin Panel Loaded</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+/* ==================== LINEAR PURE SECURITY MODULE ==================== */
+// হেটার্সদের কনফিউজ করতে ছদ্মবেশী ভেরিয়েবল এবং Base64 সিকিউরিটি ব্যবহার
+const _authNode = "YWRtaW4="; // admin 
+const _passNode = "YWRtaW4xMjM0"; // admin1234
+let loginAttempts = 0;
+
+function checkSecurity() {
+    const sessionToken = sessionStorage.getItem("adminSessionToken");
+    const overlay = document.getElementById("loginOverlay");
+    const container = document.getElementById("adminContainer");
+
+    // একদম ক্লিন কন্ডিশন ম্যাচিং
+    if (sessionToken === "session_verified_active") {
+        overlay.style.display = "none";
+        container.style.display = "flex";
+        initializeAdmin();
+    } else {
+        overlay.style.display = "flex";
+        container.style.display = "none";
+    }
+}
+
+function attemptLogin() {
+    const userInp = document.getElementById("adminUser").value.trim();
+    const passInp = document.getElementById("adminPass").value.trim();
+    const errorBox = document.getElementById("errorMsg");
+
+    // Brute force check
+    if (localStorage.getItem("bruteForceLockTime")) {
+        if (Date.now() < parseInt(localStorage.getItem("bruteForceLockTime"))) {
+            errorBox.innerHTML = "Too many failures! Try again in 5 mins.";
+            errorBox.style.display = "block";
+            return;
+        } else {
+            localStorage.removeItem("bruteForceLockTime");
+        }
+    }
+
+    // Base64 এনকোড করে ম্যাচ করানো (ভিউ সোর্সে পাসওয়ার্ড সরাসরি টেক্সট দেখাবে না)
+    const encodedUser = btoa(userInp);
+    const encodedPass = btoa(passInp);
+
+    if (encodedUser === _authNode && encodedPass === _passNode) {
+        loginAttempts = 0;
+        sessionStorage.setItem("adminSessionToken", "session_verified_active");
+        checkSecurity();
+    } else {
+        loginAttempts++;
+        document.getElementById("adminPass").value = "";
+        errorBox.innerHTML = `Access Denied! (${5 - loginAttempts} left)`;
+        errorBox.style.display = "block";
+
+        if (loginAttempts >= 5) {
+            localStorage.setItem("bruteForceLockTime", Date.now() + (5 * 60 * 1000)); 
+            errorBox.innerHTML = "Security Locked for 5 minutes!";
+        }
+    }
+}
+
+function logoutAdmin() {
+    sessionStorage.removeItem("adminSessionToken");
+    window.location.reload();
+}
+
+// ইনস্পেক্ট এলিমেন্ট ও রাইট ক্লিক প্রোটেকশন
+document.addEventListener('contextmenu', event => event.preventDefault());
+document.onkeydown = function(e) {
+    if (e.keyCode == 123) return false; 
+    if (e.ctrlKey && e.shiftKey && e.keyCode == 'I'.charCodeAt(0)) return false;
+    if (e.ctrlKey && e.shiftKey && e.keyCode == 'J'.charCodeAt(0)) return false;
+    if (e.ctrlKey && e.keyCode == 'U'.charCodeAt(0)) return false;
+}
+
+document.addEventListener("keydown", function(e) {
+    if (e.key === "Enter" && document.getElementById("loginOverlay").style.display !== "none") {
+        attemptLogin();
+    }
+});
+/* ==================== SECURITY END ==================== */
+
+/* NAVIGATION BETWEEN TABS */
+function showTab(tabId){
+    document.querySelectorAll(".tab").forEach(tab => { tab.classList.remove("active"); });
+    document.getElementById(tabId).classList.add("active");
+}
+
+/* HELPER LOGICS */
+function getEnglishTime(customTime) {
+    if (customTime) {
+        const banglaDigits = {'০':'0','১':'1','২':'2','৩':'3','৪':'4','৫':'5','৬':'6','৭':'7','৮':'8','৯':'9'};
+        return customTime.toString().replace(/[০-৯]/g, function(w) { return banglaDigits[w]; });
+    }
+    return new Date().toLocaleString('en-GB', { hour12: true }).toUpperCase();
+}
+
+function generateFallbackId(prefix) {
+    const randomDigits = Math.floor(100000 + Math.random() * 900000);
+    return prefix + "-" + randomDigits;
+}
+
+function addLog(text){
+    const logBox = document.getElementById("logBox");
+    const div = document.createElement("div");
+    div.innerHTML = `✔ [${getEnglishTime()}] ` + text;
+    logBox.prepend(div);
+}
+
+/* CRASH CONTROL ENGINE */
+function setCrashRange(){
+    const min = parseFloat(document.getElementById("minCrash").value);
+    const max = parseFloat(document.getElementById("maxCrash").value);
+    if(isNaN(min) || isNaN(max) || min >= max){ alert("Invalid Range Logic"); return; }
+    localStorage.setItem("minCrash", min);
+    localStorage.setItem("maxCrash", max);
+    document.getElementById("crashStatus").innerHTML = `Crash Range: ${min}x - ${max}x`;
+    addLog(`Crash Range Set ${min}x - ${max}x`);
+}
+
+function setSlotControl(){
+    const chance = parseInt(document.getElementById("winChance").value);
+    if(isNaN(chance) || chance < 1 || chance > 100){ alert("Invalid Chance %"); return; }
+    localStorage.setItem("slotWinChance", chance);
+    document.getElementById("slotStatus").innerHTML = `Current Win Chance: ${chance}%`;
+    addLog(`Slot Chance ${chance}%`);
+}
+
+function resetSlotControl(){
+    localStorage.setItem("slotWinChance", 30);
+    document.getElementById("slotStatus").innerHTML = "Current Win Chance: 30%";
+}
+
+function randomMode(){
+    localStorage.removeItem("minCrash");
+    localStorage.removeItem("maxCrash");
+    document.getElementById("crashStatus").innerHTML = "Full Random Enabled";
+    addLog("Random Mode Enabled");
+}
+
+/* DYNAMIC USER CONTROLS */
+function loadUsers(){
+    const users = JSON.parse(localStorage.getItem("users")) || [];
+    const userList = document.getElementById("userList");
+    userList.innerHTML = "";
+
+    let totalBalance = 0;
+    let totalBet = 0;
+
+    users.forEach((user, index) => {
+        totalBalance += parseFloat(user.balance || 0);
+        totalBet += parseFloat(user.totalBet || 0);
+
+        let statusClass = "status-active";
+        let currentStatus = user.status || "active";
+
+        if(currentStatus === "banned") statusClass = "status-banned";
+        if(currentStatus === "suspended") statusClass = "status-suspended";
+
+        let toggleBanBtn = currentStatus === "banned" ? 
+            `<button class="action-btn green" onclick="changeUserStatus(${index}, 'active')">Unban User</button>` : 
+            `<button class="action-btn red" onclick="changeUserStatus(${index}, 'banned')">Ban User</button>`;
+
+        let toggleSuspendBtn = currentStatus === "suspended" ? 
+            `<button class="action-btn green" onclick="changeUserStatus(${index}, 'active')">Unsuspend</button>` : 
+            `<button class="action-btn orange" onclick="changeUserStatus(${index}, 'suspended')">Suspend</button>`;
+
+        userList.innerHTML += `
+            <div class="user-card">
+                <h3>${user.username} <span class="${statusClass}">(${currentStatus.toUpperCase()})</span></h3>
+                <p>Balance: ৳${parseFloat(user.balance || 0).toFixed(2)}</p>
+                <p>Deposit: ৳${parseFloat(user.totalDeposit || 0).toFixed(0)}</p>
+                <p>Bet: ৳${parseFloat(user.totalBet || 0).toFixed(0)}</p>
+                
+                <div style="margin-top:15px;">
+                    <button class="action-btn blue" onclick="addBalancePrompt(${index})">৳ Add Balance</button>
+                    ${toggleBanBtn}
+                    ${toggleSuspendBtn}
+                    <button class="action-btn red" style="background:#b71c1c;" onclick="deleteUser(${index})">🗑 Delete User</button>
+                </div>
+            </div>
+        `;
+    });
+
+    document.getElementById("totalUsers").innerHTML = users.length;
+    document.getElementById("totalBalance").innerHTML = `৳${totalBalance.toFixed(0)}`;
+    document.getElementById("totalBet").innerHTML = `৳${totalBet.toFixed(0)}`;
+}
+
+function changeUserStatus(index, newStatus) {
+    let users = JSON.parse(localStorage.getItem("users")) || [];
+    const username = users[index].username;
+    users[index].status = newStatus;
+    localStorage.setItem("users", JSON.stringify(users));
+    loadUsers();
+    addLog("User '" + username + "' status updated to [" + newStatus.toUpperCase() + "]");
+}
+
+function addBalancePrompt(index) {
+    let users = JSON.parse(localStorage.getItem("users")) || [];
+    const amountStr = prompt("Enter amount to add for " + users[index].username + ":");
+    const amount = parseFloat(amountStr);
+    if (isNaN(amount) || amount <= 0) { alert("Invalid Amount!"); return; }
+
+    users[index].balance = parseFloat(users[index].balance || 0) + amount;
+    localStorage.setItem("users", JSON.stringify(users));
+    loadUsers();
+    addLog("Added ৳" + amount + " to " + users[index].username + "'s account.");
+}
+
+function deleteUser(index) {
+    let users = JSON.parse(localStorage.getItem("users")) || [];
+    const username = users[index].username;
+
+    if (confirm("Are you sure you want to PERMANENTLY DELETE user: " + username + "?")) {
+        users.splice(index, 1);
+        localStorage.setItem("users", JSON.stringify(users));
+        loadUsers();
+        addLog("User '" + username + "' has been deleted from system.");
+    }
+}
+
+/* DEPOSIT REQUESTS MANAGEMENT */
+function loadDepositRequests(){
+    let requests = JSON.parse(localStorage.getItem("depositRequests")) || [];
+    const box = document.getElementById("depositRequests");
+    box.innerHTML = "";
+    let updated = false;
+
+    requests.forEach(req => {
+        if (!req.id || req.id === "N/A" || req.id === "000000") {
+            req.id = generateFallbackId("DP");
+            updated = true;
+        }
+    });
+
+    if (updated) { localStorage.setItem("depositRequests", JSON.stringify(requests)); }
+
+    requests.slice().reverse().forEach((req, index)=>{
+        let statusColor = "#ffcc00";
+        if(req.status === "approved") statusColor = "#00ff99";
+        if(req.status === "rejected") statusColor = "#ff3b3b";
+
+        let buttons = "";
+        if(req.status === "pending"){
+            buttons = `
+                <button class="action-btn green" onclick="approveDeposit(${requests.length - 1 - index})">Approve</button>
+                <button class="action-btn red" onclick="rejectDeposit(${requests.length - 1 - index})">Reject</button>
+            `;
+        }
+
+        box.innerHTML += `
+            <div class="user-card">
+                <h3>${req.username}</h3>
+                <p>Deposit ID: <b>${req.id}</b></p>
+                <p>Amount: ৳${parseFloat(req.amount).toFixed(0)}</p>
+                <p>Number: ${req.number || "N/A"}</p>
+                <p>TRX ID: ${req.trxid || "N/A"}</p>
+                <p>Time: ${getEnglishTime(req.time || "N/A")}</p>
+                <p>Status: <span style="color:${statusColor}; font-weight:700;">${req.status}</span></p>
+                ${buttons}
+            </div>
+        `;
+    });
+}
+
+function approveDeposit(index){
+    let requests = JSON.parse(localStorage.getItem("depositRequests")) || [];
+    if(requests[index].status !== "pending") return;
+
+    requests[index].status = "approved";
+    let users = JSON.parse(localStorage.getItem("users")) || [];
+    let user = users.find(u => u.username === requests[index].username);
+
+    if(user){
+        user.balance = parseFloat(user.balance || 0) + parseFloat(requests[index].amount);
+        user.totalDeposit = parseFloat(user.totalDeposit || 0) + parseFloat(requests[index].amount);
+    }
+
+    localStorage.setItem("users", JSON.stringify(users));
+    localStorage.setItem("depositRequests", JSON.stringify(requests));
+    loadUsers();
+    loadDepositRequests();
+    addLog("Deposit Approved: " + requests[index].username);
+}
+
+function rejectDeposit(index){
+    let requests = JSON.parse(localStorage.getItem("depositRequests")) || [];
+    if(requests[index].status !== "pending") return;
+
+    requests[index].status = "rejected";
+    localStorage.setItem("depositRequests", JSON.stringify(requests));
+    loadDepositRequests();
+    addLog("Deposit Rejected: " + requests[index].username);
+}
+
+/* WITHDRAW REQUESTS MANAGEMENT */
+function loadWithdrawRequests() {
+    let requests = JSON.parse(localStorage.getItem("withdrawRequests")) || [];
+    const box = document.getElementById("withdrawRequests");
+    box.innerHTML = "";
+    let updated = false;
+
+    requests.forEach(req => {
+        if (!req.id || req.id === "N/A") {
+            req.id = generateFallbackId("WD");
+            updated = true;
+        }
+    });
+
+    if (updated) { localStorage.setItem("withdrawRequests", JSON.stringify(requests)); }
+
+    let mappedRequests = requests.map((req, index) => { return { ...req, originalIndex: index }; });
+    mappedRequests.reverse();
+    mappedRequests.sort((a, b) => {
+        if (a.status === 'pending' && b.status !== 'pending') return -1;
+        if (a.status !== 'pending' && b.status === 'pending') return 1;
+        return 0;
+    });
+
+    mappedRequests.forEach((req)=>{
+        let statusColor = "#ffcc00";
+        if(req.status === "approved") statusColor = "#00ff99";
+        if(req.status === "rejected") statusColor = "#ff3b3b";
+
+        let buttons = "";
+        if(req.status === "pending"){
+            buttons = `
+                <button class="action-btn green" onclick="approveWithdraw(${req.originalIndex})">Approve</button>
+                <button class="action-btn red" onclick="rejectWithdraw(${req.originalIndex})">Reject</button>
+            `;
+        }
+
+        box.innerHTML += `
+            <div class="user-card">
+                <h3>${req.username}</h3>
+                <p>Withdraw ID: <b>${req.id}</b></p>
+                <p>Number: ${req.number}</p>
+                <p>Amount: ৳${parseFloat(req.amount).toFixed(0)}</p>
+                <p>Time: ${getEnglishTime(req.time || "N/A")}</p>
+                <p>Status: <span style="color:${statusColor}; font-weight:700;">${req.status}</span></p>
+                ${buttons}
+            </div>
+        `;
+    });
+}
+
+function approveWithdraw(index){
+    let requests = JSON.parse(localStorage.getItem("withdrawRequests")) || [];
+    if(requests[index].status !== "pending") return;
+
+    requests[index].status = "approved";
+    localStorage.setItem("withdrawRequests", JSON.stringify(requests));
+    loadWithdrawRequests();
+    addLog("Withdraw Approved: " + requests[index].username);
+}
+
+function rejectWithdraw(index){
+    let requests = JSON.parse(localStorage.getItem("withdrawRequests")) || [];
+    if(requests[index].status !== "pending") return;
+
+    requests[index].status = "rejected";
+    let users = JSON.parse(localStorage.getItem("users")) || [];
+    let user = users.find(u => u.username === requests[index].username);
+
+    if(user){ user.balance = parseFloat(user.balance || 0) + parseFloat(requests[index].amount); }
+
+    localStorage.setItem("users", JSON.stringify(users));
+    localStorage.setItem("withdrawRequests", JSON.stringify(requests));
+    loadWithdrawRequests();
+    loadUsers();
+    addLog("Withdraw Rejected: " + requests[index].username);
+}
+
+function initializeAdmin(){
+    loadUsers();
+    loadDepositRequests();
+    loadWithdrawRequests();
+    const slotChance = localStorage.getItem("slotWinChance") || 30;
+    document.getElementById("slotStatus").innerHTML = `Current Win Chance: ${slotChance}%`;
+}
+
+window.onload = checkSecurity;
+</script>
+
+</body>
+</html>

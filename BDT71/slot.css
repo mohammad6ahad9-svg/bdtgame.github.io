@@ -1,0 +1,283 @@
+:root {
+    --gold: #ffd700;
+    --gold2: #ffb300;
+    --wood: #3d2511;
+    --dark: #0b0b0f;
+    --panel: #171717;
+    --card-bg: linear-gradient(180deg, #2b1a0f 0%, #140b05 100%);
+}
+
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(circle at top, #3b1f00 0%, #140b05 35%, #000 100%);
+    overflow: hidden;
+    font-family: 'Poppins', sans-serif;
+    animation: bgPulse 6s infinite alternate;
+}
+
+@keyframes bgPulse {
+    0% { filter: brightness(1); }
+    100% { filter: brightness(1.08); }
+}
+
+/* GAME CONTAINER */
+.game-container {
+    width: 460px;
+    height: 98vh; /* স্ক্রিনের উচ্চতার সাথে ফিট করা হয়েছে */
+    max-height: 920px;
+    background: linear-gradient(180deg, #141414 0%, #090909 100%);
+    border: 5px solid rgba(255, 215, 0, .25);
+    border-radius: 38px;
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    flex-direction: column; /* এলিমেন্টগুলোকে ওপর-নিচ সাজাবে */
+    box-shadow: 0 0 40px rgba(255, 180, 0, .25), inset 0 0 30px rgba(255, 255, 255, .03);
+}
+
+/* TOP LIGHT */
+.game-container::before {
+    content: "";
+    position: absolute;
+    top: -120px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 360px;
+    height: 360px;
+    background: radial-gradient(circle, rgba(255, 215, 0, .25), transparent 70%);
+    pointer-events: none;
+}
+
+/* MULTIPLIER */
+.multiplier-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px; /* গ্যাপ কমানো হয়েছে যাতে জায়গা বাঁচে */
+    padding: 15px 10px 5px;
+}
+
+.m-box {
+    min-width: 55px;
+    text-align: center;
+    padding: 8px 10px;
+    border-radius: 12px;
+    background: #1a1a1a;
+    color: #666;
+    font-size: 14px;
+    font-weight: 900;
+    border: 1px solid rgba(255, 255, 255, .06);
+    transition: .25s;
+}
+
+.m-box.active {
+    color: #111;
+    background: linear-gradient(135deg, #ffd700, #ff9f00);
+    transform: scale(1.1);
+    box-shadow: 0 0 15px rgba(255, 215, 0, .6);
+    animation: activePulse .8s infinite alternate;
+}
+
+@keyframes activePulse {
+    0% { transform: scale(1.05); }
+    100% { transform: scale(1.12); }
+}
+
+/* GRID */
+.slot-grid {
+    flex: 1; /* এটি অটোমেটিক মাঝখানের সবটুকু জায়গা নিবে */
+    width: 100%;
+    padding: 10px 16px;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    grid-template-rows: repeat(5, 1fr);
+    gap: 10px;
+    align-content: stretch;
+}
+
+/* CARD */
+.card {
+    width: 100%;
+    height: 100%;
+    background: var(--card-bg);
+    border-radius: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 32px; /* ফন্ট সাইজ কিছুটা অ্যাডজাস্ট করা হয়েছে */
+    font-weight: 900;
+    border: 2px solid rgba(255, 215, 0, .08);
+    position: relative;
+    overflow: hidden;
+    animation: dropIn .35s ease;
+    box-shadow: inset 0 0 12px rgba(255, 255, 255, .03), 0 4px 10px rgba(0, 0, 0, .4);
+}
+
+@keyframes dropIn {
+    0% { transform: translateY(-140px) scale(.7); opacity: 0; }
+    100% { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+/* WIN EFFECT */
+.win-effect {
+    animation: winBlast .7s forwards;
+    border: 2px solid #ffd700;
+    z-index: 2;
+}
+
+@keyframes winBlast {
+    0% { transform: scale(1); }
+    30% { transform: scale(1.2); filter: brightness(2.2); box-shadow: 0 0 30px gold; }
+    100% { transform: scale(0); opacity: 0; }
+}
+
+/* FOOTER */
+.game-footer {
+    background: linear-gradient(180deg, #111 0%, #060606 100%);
+    padding: 10px 15px 20px; /* প্যাডিং ঠিক করা হয়েছে যাতে বাটন নিচে না ঠেকে */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 2px solid rgba(255, 215, 0, .12);
+}
+
+.stat-group {
+    width: 90px;
+    text-align: center;
+}
+
+.label {
+    display: block;
+    font-size: 10px;
+    color: #888;
+    margin-bottom: 3px;
+    letter-spacing: 1px;
+}
+
+.value {
+    font-size: 16px;
+    font-weight: 900;
+    color: white;
+}
+
+/* CONTROLS */
+.main-controls {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    z-index: 50;
+}
+
+.bet-display {
+    color: var(--gold);
+    font-size: 16px;
+    font-weight: 900;
+    text-shadow: 0 0 10px rgba(255, 215, 0, .5);
+}
+
+.control-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+}
+
+/* SPIN */
+.spin-button {
+    width: 80px;
+    height: 80px;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    background: radial-gradient(circle at top, #ffe66d, #ff9100 70%);
+    box-shadow: 0 0 25px rgba(255, 170, 0, .55), inset 0 0 10px rgba(255, 255, 255, .35);
+    position: relative;
+    transition: .2s;
+}
+
+.spin-button::before {
+    content: "SPIN";
+    position: absolute;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #111;
+    font-size: 18px;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+.spin-button:hover { transform: scale(1.08); }
+.spin-button:active { transform: scale(.94); }
+
+/* ADJUST BUTTONS */
+.adjust-btn {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 2px solid #ffd700;
+    background: #241306;
+    color: #ffd700;
+    font-size: 24px;
+    font-weight: 900;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.adjust-btn:disabled, .spin-button:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+}
+
+/* WIN POPUP */
+.win-popup {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 48px;
+    font-weight: 900;
+    color: #ffd700;
+    text-shadow: 0 0 25px gold;
+    pointer-events: none;
+    animation: popup 1s forwards;
+    z-index: 999;
+}
+
+@keyframes popup {
+    0% { opacity: 0; transform: translate(-50%, -50%) scale(.3); }
+    25% { opacity: 1; transform: translate(-50%, -50%) scale(1.2); }
+    100% { opacity: 0; transform: translate(-50%, -170%) scale(1); }
+}
+
+/* MOBILE FIX */
+@media (max-width: 500px) {
+    .game-container {
+        width: 100vw;
+        height: 100vh;
+        max-height: none;
+        border-radius: 0;
+        border: none;
+    }
+    .slot-grid { gap: 6px; padding: 8px; }
+    .card { font-size: 26px; border-radius: 10px; }
+    .spin-button { width: 70px; height: 70px; }
+    .spin-button::before { font-size: 16px; }
+    .adjust-btn { width: 38px; height: 38px; font-size: 20px; }
+    .value { font-size: 14px; }
+}

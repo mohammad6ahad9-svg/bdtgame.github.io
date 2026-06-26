@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pro Game Client</title>
+    <style>
+        body { background: #0b1020; color: white; text-align: center; font-family: sans-serif; padding-top: 50px; }
+        .game-box { background: #111827; display: inline-block; padding: 50px; border-radius: 20px; border: 2px solid #00ff99; }
+        #maintenanceOverlay { 
+            display: none; position: fixed; top:0; left:0; width:100%; height:100%; 
+            background: #0b1020; z-index: 9999; justify-content: center; align-items: center; flex-direction: column;
+        }
+        .balance-box { font-size: 20px; margin-bottom: 20px; color: #00ff99; }
+    </style>
+</head>
+<body>
+
+<!-- MAINTENANCE OVERLAY -->
+<div id="maintenanceOverlay">
+    <h1 style="font-size: 50px;">🛠</h1>
+    <h1>Server Under Maintenance</h1>
+    <p>আমরা গেমটি আপডেট করছি। খুব শীঘ্রই ফিরে আসবো!</p>
+</div>
+
+<div class="game-box">
+    <div class="balance-box">Balance: ৳<span id="userBalance">0</span></div>
+    <h1 id="display">1.00x</h1>
+    <button style="padding:15px 30px; font-size:18px; cursor:pointer;">BET</button>
+</div>
+
+<script>
+    // --- MAINTENANCE CHECK ---
+    function checkMaintenance() {
+        const isMT = localStorage.getItem("maintenanceMode") === "true";
+        if (isMT) {
+            document.getElementById("maintenanceOverlay").style.display = "flex";
+        } else {
+            document.getElementById("maintenanceOverlay").style.display = "none";
+        }
+    }
+
+    // প্রতি ৫ সেকেন্ডে চেক করবে অ্যাডমিন সাইট বন্ধ করেছে কিনা
+    setInterval(checkMaintenance, 5000);
+    checkMaintenance();
+
+    // --- LOAD USER DATA ---
+    function loadData() {
+        // ধরুন ইউজারের নাম 'demoUser' (আপনার লগইন সিস্টেম অনুযায়ী হবে)
+        const currentUser = "demoUser"; 
+        let users = JSON.parse(localStorage.getItem("users")) || [];
+        let u = users.find(x => x.username === currentUser);
+        
+        if (u) {
+            if(u.status === "banned") {
+                document.body.innerHTML = "<h1>You are Banned!</h1>";
+                return;
+            }
+            document.getElementById("userBalance").innerText = u.balance;
+        }
+    }
+    
+    loadData();
+</script>
+</body>
+</html>

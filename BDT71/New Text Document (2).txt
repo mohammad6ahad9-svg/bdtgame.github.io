@@ -1,0 +1,5 @@
+1. deposite id number make hoy na shob #00000 emon ashe
+2. admin panel e withdrow and diposot er date time jay na
+3, admin panel e diposite withdrow er id number jay na, id number user er withdrow histroy and diposote history te thakbe ar admin panele jokhon request jabe tokhon id number o jabe
+
+4, latest id request upore thakbe

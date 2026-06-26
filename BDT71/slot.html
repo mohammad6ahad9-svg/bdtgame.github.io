@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Western Slot - Professional Control</title>
+    <link rel="stylesheet" href="slot.css">
+</head>
+<body>
+    <div class="game-container">
+        <!-- Multiplier Section -->
+        <div class="multiplier-wrapper">
+            <div id="m1" class="m-box active">X1</div>
+            <div id="m2" class="m-box">X2</div>
+            <div id="m4" class="m-box">X4</div>
+            <div id="m8" class="m-box">X8</div>
+            <div id="m16" class="m-box">X16</div>
+            <div id="m32" class="m-box">X32</div>
+            <div id="m64" class="m-box">X64</div>
+            <div id="m128" class="m-box">X128</div>
+            <div id="m256" class="m-box">X256</div>
+            <div id="m512" class="m-box">X512</div>
+            <div id="m1024" class="m-box">X1024</div>
+        </div>
+
+        <!-- Slot Grid -->
+        <div class="slot-grid" id="slotGrid"></div>
+
+        <!-- Game Footer -->
+        <div class="game-footer">
+            <div class="stat-group">
+                <span class="label">BALANCE</span>
+                <span class="value">৳ <span id="balance">0.00</span></span>
+            </div>
+
+            <div class="main-controls">
+                <div class="bet-display">BET: <span id="betDisplay">2</span></div>
+                <div class="control-row">
+                    <button id="minusBtn" class="adjust-btn">−</button>
+                    <button id="spinBtn" class="spin-button">SPIN</button>
+                    <button id="plusBtn" class="adjust-btn">+</button>
+                </div>
+            </div>
+
+            <div class="stat-group">
+                <span class="label">WIN</span>
+                <span class="value" style="color: #ffd700;">৳ <span id="winAmt">0.00</span></span>
+            </div>
+        </div>
+    </div>
+    <script src="slot.js"></script>
+</body>
+</html>
